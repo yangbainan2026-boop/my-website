@@ -302,7 +302,7 @@
 
   settingsButton.addEventListener('click', () => {
     const blob = new Blob([JSON.stringify(readSettings(), null, 2) + '\n'], { type: 'application/json' });
-    saveFile(blob, '有你互动-广告生成设置.json');
+    saveFile(blob, '有你互动-AIGC生成设置.json');
   });
 
   briefButton.addEventListener('click', async () => {
@@ -321,7 +321,7 @@
       });
       const label = field => field.selectedOptions[0].textContent.trim();
       const lines = [
-        '有你互动｜AIGC 广告合作简报',
+        '有你互动｜AIGC合作简报',
         '',
         '品牌 / 产品：' + (settings.brand || '待补充'),
         '品牌说明：' + (settings.brandDescription || '待补充'),
@@ -334,16 +334,16 @@
         '画面风格：' + label(style),
         '生成模型：' + label(model),
         '',
-        '广告提示词：' + (settings.prompt || '待补充'),
+        'AIGC提示词：' + (settings.prompt || '待补充'),
         '',
         '随附素材：' + (entries.length ? entries.map(entry => entry.name).join('、') : '暂无')
       ];
       const brief = new Blob([lines.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' });
       if (entries.length) {
-        const archive = await window.AdBriefZip.create([{ name: '广告合作简报.txt', blob: brief }, ...entries]);
-        saveFile(archive, '有你互动-广告合作简报与素材.zip');
+        const archive = await window.AdBriefZip.create([{ name: 'AIGC合作简报.txt', blob: brief }, ...entries]);
+        saveFile(archive, '有你互动-AIGC合作简报与素材.zip');
       } else {
-        saveFile(brief, '有你互动-广告合作简报.txt');
+        saveFile(brief, '有你互动-AIGC合作简报.txt');
       }
       briefStatus.dataset.tone = 'success';
       briefStatus.textContent = '简报已下载，可发送给制作团队。';
@@ -356,7 +356,7 @@
   });
 
   function showResult(poster, recording, dimensions) {
-    const name = '有你互动-广告预演-' + dimensions.width + 'x' + dimensions.height;
+    const name = '有你互动-AIGC预演-' + dimensions.width + 'x' + dimensions.height;
     const posterUrl = URL.createObjectURL(poster);
     const videoUrl = recording ? URL.createObjectURL(recording.blob) : null;
     result = { posterUrl, videoUrl };

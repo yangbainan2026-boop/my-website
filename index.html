@@ -115,6 +115,10 @@
       line-height: 1.75;
       text-wrap: pretty;
     }
+    .hero-story {
+      padding-top: 23px;
+      border-top: 1px solid rgba(230, 237, 245, .2);
+    }
     .hero-cta {
       display: inline-flex;
       align-items: center;
@@ -337,9 +341,14 @@
       </header>
       <div class="hero-inner">
         <div class="hero-copy">
-          <p class="hero-kicker">AIGC 短视频广告</p>
-          <h1 class="hero-title" id="heroTitle"><span>给我产品图片，</span><span class="headline-accent">还你一条广告！</span></h1>
-          <p class="hero-description">上传一张产品照片，先预演广告的构图、光影和镜头节奏。</p>
+          <p class="hero-kicker">AIGC 短视频</p>
+          <h1 class="hero-title" id="heroTitle"><span>给我你的产品，</span><span class="headline-accent">送你一片蓝海！</span></h1>
+          <p class="hero-description">上传一张产品照片，先预演AIGC的构图、光影和镜头节奏。</p>
+          <div class="hero-story">
+            <p class="hero-kicker">AIGC 故事片</p>
+            <h2 class="hero-title"><span>给我你的故事，</span><span class="headline-accent">还你一生精彩！</span></h2>
+            <p class="hero-description">你把你的故事讲给我听，我会让所有人都能记住你。</p>
+          </div>
           <a class="hero-cta" href="#workspace">开始预演 <span aria-hidden="true">↓</span></a>
         </div>
 
@@ -347,12 +356,12 @@
           <div class="device-set">
             <div class="device device-main" data-case-ratio="9:16">
               <div class="device-screen"><div class="device-frame">
-                <img src="assets/ad-showcase-bar.webp" width="640" height="853" alt="小酒吧演唱封面，歌手手持麦克风，下方写着慌啥子嘛，都是最好的安排" fetchpriority="high">
+                <img src="assets/hero-how-to-write-me.webp" width="720" height="1280" alt="《该怎么写我》演出画面，歌手手持话筒站在舞台上" fetchpriority="high">
               </div></div>
             </div>
             <div class="device device-wide" data-case-ratio="16:9">
               <div class="device-screen"><div class="device-frame">
-                <img src="assets/case-offroad-strip.webp" width="1050" height="445" alt="越野封面中的三格分镜：人物特写、车身正面和人物全身">
+                <img src="assets/hero-concert-stage.webp" width="1280" height="720" alt="《所有的所有》演唱会全景：乐队在暖色灯光下演出，观众面向舞台">
               </div></div>
             </div>
             <div class="device device-portrait" data-case-ratio="3:4">
@@ -368,8 +377,8 @@
           </div>
           <figcaption id="caseCaption">
             <ul class="case-formats">
-              <li><b>9:16</b><span>小酒吧演唱</span></li>
-              <li><b>16:9</b><span>越野分镜</span></li>
+              <li><b>9:16</b><span>该怎么写我</span></li>
+              <li><b>16:9</b><span>所有的所有</span></li>
               <li><b>3:4</b><span>品牌主页</span></li>
               <li><b>1:1</b><span>创意变装</span></li>
             </ul>
@@ -381,7 +390,13 @@
     <section id="cases" class="showcase-gallery" aria-labelledby="showcase-heading">
       <div class="showcase-shell">
         <p class="showcase-kicker">有你互动出品</p>
-        <h2 class="showcase-title" id="showcase-heading">广告案例</h2>
+        <div class="showcase-heading-row">
+          <h2 class="showcase-title" id="showcase-heading">AIGC案例</h2>
+          <div class="showcase-heading-actions">
+            <a class="showcase-admin-link" href="admin.html" data-case-admin-link hidden>管理员入口</a>
+            <a class="showcase-upload-link" href="#case-uploads">上传案例视频 <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
         <div class="showcase-grid">
           <article class="showcase-case">
             <button type="button" class="showcase-play" aria-label="播放《老板拼了》" aria-haspopup="dialog" data-video="assets/ad-showcase-fan.mp4">
@@ -427,6 +442,142 @@
               <button type="button" class="showcase-use-reference" data-use-reference="case-4" aria-label="将《让产品更出圈》作为对标">作为对标</button>
             </div>
           </article>
+          <article class="showcase-case showcase-entry" data-showcase-slot="case-5" aria-labelledby="gallery-five-title">
+            <input class="showcase-entry-input" id="gallery-five-upload" type="file" data-case-upload aria-label="上传第 5 个案例视频" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
+            <div class="showcase-feature-media showcase-entry-media">
+              <label for="gallery-five-upload" class="showcase-entry-cover">
+                <span class="showcase-entry-number" aria-hidden="true">05</span>
+                <span class="showcase-entry-plus" aria-hidden="true">+</span>
+                <span>上传案例视频</span>
+              </label>
+            </div>
+            <div class="showcase-case-meta">
+              <h3 class="showcase-case-name" id="gallery-five-title" data-case-caption>案例 05</h3>
+              <button type="button" class="showcase-use-reference" data-use-reference="case-5" disabled>作为对标</button>
+            </div>
+            <div class="showcase-upload-row showcase-entry-actions">
+              <label for="gallery-five-upload">更换样片</label>
+              <button type="button" data-case-reset hidden>移除上传样片</button>
+            </div>
+            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+          </article>
+          <article class="showcase-case showcase-entry" data-showcase-slot="case-6" aria-labelledby="gallery-six-title">
+            <input class="showcase-entry-input" id="gallery-six-upload" type="file" data-case-upload aria-label="上传第 6 个案例视频" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
+            <div class="showcase-feature-media showcase-entry-media">
+              <label for="gallery-six-upload" class="showcase-entry-cover">
+                <span class="showcase-entry-number" aria-hidden="true">06</span>
+                <span class="showcase-entry-plus" aria-hidden="true">+</span>
+                <span>上传案例视频</span>
+              </label>
+            </div>
+            <div class="showcase-case-meta">
+              <h3 class="showcase-case-name" id="gallery-six-title" data-case-caption>案例 06</h3>
+              <button type="button" class="showcase-use-reference" data-use-reference="case-6" disabled>作为对标</button>
+            </div>
+            <div class="showcase-upload-row showcase-entry-actions">
+              <label for="gallery-six-upload">更换样片</label>
+              <button type="button" data-case-reset hidden>移除上传样片</button>
+            </div>
+            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+          </article>
+        </div>
+        <div class="showcase-feature-grid" id="case-uploads" role="group" aria-label="按分类上传案例视频">
+          <article class="showcase-feature-card" data-showcase-slot="mv" aria-labelledby="case-mv-title">
+            <div class="showcase-feature-media showcase-feature-mv">
+              <button type="button" data-case-play aria-label="播放 MV 案例《小酒吧演唱》" aria-haspopup="dialog" data-video="assets/ad-showcase-bar.mp4">
+                <img class="showcase-feature-poster" src="assets/ad-showcase-bar.webp" width="640" height="853" loading="lazy" alt="小酒吧演唱，歌手手持麦克风">
+                <span class="showcase-play-icon" aria-hidden="true"></span>
+                <span class="showcase-duration">0:35</span>
+              </button>
+            </div>
+            <div class="showcase-feature-meta">
+              <h3 class="showcase-feature-title" id="case-mv-title">MV案例</h3>
+              <p class="showcase-feature-caption" data-case-caption>小酒吧演唱</p>
+            </div>
+            <div class="showcase-upload-row">
+              <label for="case-mv-upload">上传样片</label>
+              <input id="case-mv-upload" type="file" data-case-upload aria-label="上传 MV 案例样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
+              <button type="button" data-case-reset hidden>移除上传样片</button>
+            </div>
+            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+          </article>
+          <article class="showcase-feature-card" data-showcase-slot="memoir" aria-labelledby="case-memoir-title">
+            <div class="showcase-feature-media showcase-feature-memoir">
+              <span class="showcase-feature-placeholder">
+                <span class="showcase-feature-page" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="showcase-feature-pending">样片待更新</span>
+              </span>
+              <a class="showcase-feature-link" href="#workspace">讲述我的故事 <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="showcase-feature-meta">
+              <h3 class="showcase-feature-title" id="case-memoir-title">回忆录案例</h3>
+              <p class="showcase-feature-caption" data-case-caption></p>
+            </div>
+            <div class="showcase-upload-row">
+              <label for="case-memoir-upload">上传样片</label>
+              <input id="case-memoir-upload" type="file" data-case-upload aria-label="上传回忆录案例样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
+              <button type="button" data-case-reset hidden>移除上传样片</button>
+            </div>
+            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+          </article>
+          <article class="showcase-feature-card" data-showcase-slot="scene" aria-labelledby="case-scene-title">
+            <div class="showcase-feature-media showcase-feature-scene">
+              <span class="showcase-feature-placeholder">
+                <span class="showcase-feature-frame" aria-hidden="true"></span>
+                <span class="showcase-feature-pending">样片待更新</span>
+              </span>
+            </div>
+            <div class="showcase-feature-meta">
+              <h3 class="showcase-feature-title" id="case-scene-title">场景还原制作</h3>
+              <p class="showcase-feature-caption" data-case-caption></p>
+            </div>
+            <div class="showcase-upload-row">
+              <label for="case-scene-upload">上传样片</label>
+              <input id="case-scene-upload" type="file" data-case-upload aria-label="上传场景还原制作样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
+              <button type="button" data-case-reset hidden>移除上传样片</button>
+            </div>
+            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+          </article>
+          <article class="showcase-feature-card" data-showcase-slot="life" aria-labelledby="case-life-title">
+            <div class="showcase-feature-media showcase-feature-life">
+              <span class="showcase-feature-placeholder">
+                <span class="showcase-feature-dialogue" aria-hidden="true"></span>
+                <span class="showcase-feature-pending">样片待更新</span>
+              </span>
+            </div>
+            <div class="showcase-feature-meta">
+              <h3 class="showcase-feature-title" id="case-life-title">生活情景演绎</h3>
+              <p class="showcase-feature-caption" data-case-caption></p>
+            </div>
+            <div class="showcase-upload-row">
+              <label for="case-life-upload">上传样片</label>
+              <input id="case-life-upload" type="file" data-case-upload aria-label="上传生活情景演绎样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
+              <button type="button" data-case-reset hidden>移除上传样片</button>
+            </div>
+            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+          </article>
+          <article class="showcase-feature-card" id="case-tourism" data-showcase-slot="tourism" aria-labelledby="case-tourism-title">
+            <div class="showcase-feature-media showcase-feature-tourism">
+              <span class="showcase-feature-placeholder">
+                <svg class="showcase-feature-landscape" viewBox="0 0 64 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="46" cy="11" r="5"/>
+                  <path d="M3 36 23 10 39 30 47 22 61 38M3 42c9-4 18-5 29-2s21 3 29 0"/>
+                </svg>
+                <span class="showcase-feature-pending">样片待更新</span>
+              </span>
+            </div>
+            <div class="showcase-feature-meta">
+              <h3 class="showcase-feature-title" id="case-tourism-title">文旅宣传片</h3>
+              <p class="showcase-feature-caption" data-case-caption></p>
+            </div>
+            <div class="showcase-upload-row">
+              <label for="case-tourism-upload">上传样片</label>
+              <input id="case-tourism-upload" type="file" data-case-upload aria-label="上传文旅宣传片样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
+              <button type="button" data-case-reset hidden>移除上传样片</button>
+            </div>
+            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+          </article>
+          <p class="showcase-upload-note"><span id="case-upload-scope">上传的样片保存在当前浏览器。支持 MP4、WebM 和 MOV。</span></p>
         </div>
       </div>
 
@@ -443,12 +594,12 @@
     </section>
     <section class="page studio" id="workspace" aria-labelledby="workspaceTitle">
       <div class="studio-heading">
-        <h2 id="workspaceTitle">广告服务预览</h2>
+        <h2 id="workspaceTitle">AIGC服务预览</h2>
         <p>填写品牌与用途，预览镜头效果，带着简报联系制作。</p>
       </div>
       <div class="studio-layout">
         <form class="studio-form" id="adForm" novalidate>
-          <h3>你的广告需求</h3>
+          <h3>你的AIGC需求</h3>
           <fieldset class="studio-fieldset" id="studioFields">
             <div class="studio-row">
               <div class="studio-field">
@@ -463,13 +614,18 @@
                   <option value="品牌宣传">品牌宣传</option>
                   <option value="新品发布">新品发布</option>
                   <option value="社媒内容">社媒内容</option>
+                  <option value="MV创作">MV创作</option>
+                  <option value="个人回忆录">个人回忆录</option>
+                  <option value="场景还原制作">场景还原制作</option>
+                  <option value="生活情景演绎">生活情景演绎</option>
+                  <option value="文旅宣传片">文旅宣传片</option>
                   <option value="其他">其他</option>
                 </select>
               </div>
             </div>
             <div class="studio-field">
               <label class="studio-label" for="brandIntro">品牌说明</label>
-              <textarea class="studio-prompt" id="brandIntro" maxlength="500" placeholder="介绍产品卖点、目标受众和广告需要传达的信息。"></textarea>
+              <textarea class="studio-prompt" id="brandIntro" maxlength="500" placeholder="介绍产品卖点、目标受众和AIGC需要传达的信息。"></textarea>
             </div>
             <div class="studio-field">
               <label class="studio-label" for="replyContact">你的联系方式 <span class="studio-hint">选填</span></label>
@@ -504,6 +660,8 @@
                 <option value="case-2">小酒吧演唱</option>
                 <option value="case-3">越野老炮时刻</option>
                 <option value="case-4">让产品更出圈</option>
+                <option value="case-5" disabled>案例 05</option>
+                <option value="case-6" disabled>案例 06</option>
               </select>
               <label class="studio-label studio-reference-label" for="referenceUrl">外部参考链接 <span class="studio-hint">选填</span></label>
               <input class="studio-select" id="referenceUrl" type="url" maxlength="400" placeholder="https://…">
@@ -560,7 +718,7 @@
               </div>
             </div>
             <div class="studio-field">
-              <label class="studio-label" for="direction">广告提示词 <span class="studio-hint">选填</span></label>
+              <label class="studio-label" for="direction">AIGC提示词 <span class="studio-hint">选填</span></label>
               <textarea class="studio-prompt" id="direction" maxlength="500" placeholder="例如：镜头缓慢推进，突出产品细节，暖色光线。"></textarea>
             </div>
           </fieldset>
@@ -640,9 +798,19 @@
           <h2 class="showcase-title" id="showcase-contact-heading">商务合作</h2>
         </div>
         <div class="showcase-contact-details">
-          <a class="showcase-contact-number" href="tel:16770705555" aria-label="拨打商务合作电话 16770705555">167 7070 5555</a>
+          <a class="showcase-contact-number" href="tel:16788664444" aria-label="拨打商务合作电话 16788664444">167 8866 4444</a>
           <button type="button" class="showcase-copy" id="showcase-copy">复制号码</button>
           <span class="showcase-copy-status" id="showcase-copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="showcase-qr-module">
+          <div class="showcase-qr-copy">
+            <p class="showcase-kicker">扫一扫</p>
+            <strong>链接有你互动AIGC</strong>
+            <p>给我叙事，开始你的创作。</p>
+          </div>
+          <div class="showcase-qr-link">
+            <img src="assets/contact-wechat.jpg" width="703" height="706" loading="lazy" alt="扫一扫，链接有你互动AIGC">
+          </div>
         </div>
       </div>
     </section>
@@ -716,5 +884,13 @@
   <script src="ad-brief-zip.js" defer></script>
   <script src="ad-renderer.js" defer></script>
   <script src="ad-workbench.js" defer></script>
+  <script src="case-library.js" defer></script>
+  <script src="case-deleted.js" defer></script>
+  <script src="case-visibility.js" defer></script>
+  <script src="case-titles.js" defer></script>
+  <script src="case-layout.js" defer></script>
+  <script src="case-layout-view.js" defer></script>
+  <script src="case-listing.js" defer></script>
+  <script src="ad-case-upload.js" defer></script>
 </body>
 </html>

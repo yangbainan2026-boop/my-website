@@ -91,7 +91,7 @@
       window.ShowcaseLayout = catalog.layout || {};
       if (catalog.library) window.ShowcasePublishedCases = catalog.library;
       apply(catalog.hiddenSources, window.ShowcaseDisplayNames);
-      document.querySelectorAll("[data-case-admin-link]").forEach((link) => { link.hidden = false; });
+      document.querySelectorAll("[data-case-admin-link]").forEach((link) => { link.href = "admin.html"; });
     } catch { /* The saved manifest still applies when the local editor is offline. */ }
   }
   refresh();

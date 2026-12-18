@@ -70,6 +70,8 @@
       text-decoration: none;
     }
     .main-nav a:hover { color: #ffad78; }
+    .main-nav .nav-admin { color: #ffc29a; }
+    .admin-entry-note { margin: 0; color: #536575; font-size: 13px; }
 
     .hero {
       --hero-accent: #ffad78;
@@ -317,6 +319,10 @@
       .brand-logo { width: 95px; }
       .main-nav { gap: 10px; }
     }
+    @media (max-width: 480px) {
+      .topbar-inner { flex-wrap: wrap; gap: 0 12px; padding-block: 6px; }
+      .main-nav { width: 100%; justify-content: space-between; flex-wrap: wrap; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
@@ -336,6 +342,7 @@
             <a href="#cases">案例展示</a>
             <a href="#workspace">服务预览</a>
             <a href="#contact">商务联系</a>
+            <a class="nav-admin" href="http://127.0.0.1:8799/admin.html" data-case-admin-link title="在项目电脑上打开案例管理后台" referrerpolicy="no-referrer">管理员后台</a>
           </nav>
         </div>
       </header>
@@ -393,10 +400,11 @@
         <div class="showcase-heading-row">
           <h2 class="showcase-title" id="showcase-heading">AIGC案例</h2>
           <div class="showcase-heading-actions">
-            <a class="showcase-admin-link" href="admin.html" data-case-admin-link hidden>管理员入口</a>
+            <a class="showcase-admin-link" href="http://127.0.0.1:8799/admin.html" data-case-admin-link aria-describedby="admin-entry-note" referrerpolicy="no-referrer">管理员后台</a>
             <a class="showcase-upload-link" href="#case-uploads">上传案例视频 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
+        <p class="admin-entry-note" id="admin-entry-note">管理员请在存放项目的电脑上打开后台。手机和其他电脑可浏览已发布的案例。</p>
         <div class="showcase-grid">
           <article class="showcase-case">
             <button type="button" class="showcase-play" aria-label="播放《老板拼了》" aria-haspopup="dialog" data-video="assets/ad-showcase-fan.mp4">

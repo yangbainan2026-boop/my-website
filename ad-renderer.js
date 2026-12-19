@@ -153,7 +153,7 @@
   async function renderPoster(settings) {
     const { canvas, paint, release } = createComposer(settings);
     try {
-      paint(0.52);
+      paint(0);
       const poster = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
       if (settings.signal?.aborted) throw new DOMException('已取消预演。', 'AbortError');
       if (!poster) throw new Error('当前分辨率的封面无法导出。');

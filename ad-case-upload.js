@@ -132,32 +132,6 @@
     video.load();
   }
 
-  function checkVideo(url) {
-    return new Promise((resolve, reject) => {
-      const probe = document.createElement("video");
-      const timeout = window.setTimeout(() => {
-        finish(new Error("读取视频超时，请重新选择文件。"));
-      }, 20000);
-
-      function finish(error) {
-        clearTimeout(timeout);
-        probe.onloadedmetadata = null;
-        probe.onerror = null;
-        releasePlayer(probe);
-        if (error) reject(error);
-        else resolve();
-      }
-
-      probe.preload = "metadata";
-      probe.onloadedmetadata = () => {
-        if (probe.videoWidth && probe.videoHeight) finish();
-        else finish(new Error("没有读到视频画面，请选择含有视频轨道的文件。"));
-      };
-      probe.onerror = () => finish(new Error("浏览器无法读取这个视频，请检查文件是否损坏，或换用 H.264 编码的 MP4。"));
-      probe.src = url;
-    });
-  }
-
   function bindCard(card) {
     const slot = card.dataset.showcaseSlot;
     const media = card.querySelector(".showcase-feature-media");
@@ -172,6 +146,7 @@
     const displayName = (src, name) => window.showcaseDisplayName?.(src, name) || name;
     const referenceButton = card.querySelector("[data-use-reference]");
     let localUrl = null;
+    let localPosterUrl = null;
     let hasStoredCopy = false;
     let localSample = null;
     let updateMediaCover = null;
@@ -199,6 +174,8 @@
       releasePlayer(media.querySelector("video"));
       media.replaceChildren();
       if (localUrl) URL.revokeObjectURL(localUrl);
+      if (localPosterUrl) URL.revokeObjectURL(localPosterUrl);
+      localPosterUrl = null;
       localUrl = null;
       localSample = null;
       save.hidden = true;
@@ -212,12 +189,15 @@
       delete referenceButton.dataset.localSampleTitle;
     }
 
-    function showVideo(src, name) {
+    function showVideo(src, name, frame) {
       clearMedia();
+      if (frame instanceof Blob) localPosterUrl = URL.createObjectURL(frame);
+      const poster = localPosterUrl || frame || window.ShowcaseCaseCovers?.[src];
       const player = document.createElement("video");
       player.controls = true;
       player.playsInline = true;
-      player.preload = "metadata";
+      player.preload = poster ? "none" : "metadata";
+      if (poster) player.poster = poster;
       player.setAttribute("aria-label", `${heading} · ${name}`);
       player.addEventListener("error", () => {
         if (player.hasAttribute("src") && media.contains(player)) {
@@ -233,19 +213,27 @@
       play.setAttribute("aria-label", `播放《${name}》`);
       play.innerHTML = '<span class="showcase-play-icon" aria-hidden="true"></span>';
       media.append(player, play);
+      let inlineStarted = false;
       updateMediaCover = () => {
         const portrait = card.dataset.coverRatio === "3:4";
-        play.hidden = !portrait;
-        player.controls = !portrait;
-        player.tabIndex = portrait ? -1 : 0;
-        if (portrait && window.ShowcaseCaseCovers?.[src]) {
-          player.poster = window.ShowcaseCaseCovers[src];
-          player.preload = "none";
-        } else {
-          player.removeAttribute("poster");
-          player.preload = "metadata";
-        }
+        const showControls = inlineStarted && !portrait;
+        play.hidden = showControls;
+        player.controls = showControls;
+        player.tabIndex = showControls ? 0 : -1;
       };
+      play.addEventListener("click", event => {
+        if (card.dataset.coverRatio !== "16:9") return;
+        event.stopPropagation();
+        inlineStarted = true;
+        updateMediaCover();
+        player.focus();
+        player.play().catch(() => { /* Native controls allow another attempt. */ });
+      });
+      player.addEventListener("ended", () => {
+        inlineStarted = false;
+        player.load();
+        updateMediaCover();
+      });
       updateMediaCover();
       caption.textContent = name;
       updateReference(name);
@@ -260,7 +248,7 @@
       }
       const published = window.ShowcasePublishedCases?.[slot];
       if (published?.src) {
-        showVideo(published.src, displayName(published.src, published.title || heading));
+        showVideo(published.src, displayName(published.src, published.title || heading), published.poster);
       } else {
         clearMedia();
         media.replaceChildren(...originalNodes);
@@ -277,7 +265,7 @@
         return;
       }
       const title = referenceButton ? sample.name.replace(/\.(mp4|webm|mov)$/i, "").trim() : sample.name;
-      showVideo(url, title || sample.name);
+      showVideo(url, title || sample.name, sample.firstFrame);
       if (referenceButton) referenceButton.dataset.localSampleTitle = title || sample.name;
       localUrl = url;
       localSample = sample;
@@ -297,8 +285,8 @@
         const description = describeFile(file);
         status.textContent = "正在读取视频…";
         candidate = URL.createObjectURL(file);
-        await checkVideo(candidate);
-        const sample = { blob: file, name: file.name, description };
+        const firstFrame = await window.captureFirstFrame(candidate);
+        const sample = { blob: file, name: file.name, description, firstFrame };
         let message;
         try {
           await useStore("readwrite", (store) => store.put(sample, slot));
@@ -377,7 +365,7 @@
         if (!sample) return;
         hasStoredCopy = true;
         candidate = URL.createObjectURL(sample.blob);
-        await checkVideo(candidate);
+        if (!(sample.firstFrame instanceof Blob)) sample.firstFrame = await window.captureFirstFrame(candidate);
         showLocal(candidate, sample);
         candidate = null;
         status.textContent = `${sample.description} · 已恢复当前浏览器保存的样片。`;

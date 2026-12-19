@@ -1,0 +1,14 @@
+.story-wordmark {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  margin-left: clamp(9px, 1.3vw, 20px);
+  padding-left: clamp(9px, 1.3vw, 20px);
+  min-height: clamp(22px, 2.25vw, 34px);
+  border-left: 1px solid #f7f3e94a;
+}
+.story-wordmark img { display: block; width: clamp(78px, 10.1vw, 145px); height: auto; }
+@media (min-width: 481px) and (max-width: 650px) {
+  .topbar-inner { flex-wrap: wrap; gap: 0 12px; padding-block: 6px; }
+  .main-nav { width: 100%; justify-content: space-between; }
+}

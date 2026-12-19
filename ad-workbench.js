@@ -465,14 +465,21 @@
       await image.decode();
       if (signal.aborted) return;
       const clip = { ...settings, image, signal, onProgress: value => { progress.value = value; } };
-      const poster = await renderer.renderPoster(clip);
-      if (signal.aborted) return;
       let recording = null;
       try {
         recording = await renderer.renderVideo(clip);
       } catch {
         if (!signal.aborted) showStatus('当前浏览器无法录制这一规格，已生成封面。可降低分辨率后重试。', 'error');
       }
+      if (signal.aborted) return;
+      let poster;
+      if (recording) {
+        const url = URL.createObjectURL(recording.blob);
+        try { poster = await window.captureFirstFrame(url, {type: 'image/png', maxEdge: Infinity, signal}); }
+        catch (error) { if (signal.aborted) throw error; }
+        finally { URL.revokeObjectURL(url); }
+      }
+      poster ||= await renderer.renderPoster(clip);
       if (signal.aborted) return;
       showResult(poster, recording, settings);
       if (recording) showStatus('样片已生成，可播放或下载。', 'success');

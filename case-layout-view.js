@@ -28,7 +28,7 @@
       const title = entry.title || "新案例";
       card.querySelector("h3").textContent = title;
       const thumbnail = play.querySelector("video");
-      const cover = window.ShowcaseCaseCovers?.[entry.src];
+      const cover = entry.poster || window.ShowcaseCaseCovers?.[entry.src];
       if (cover) {
         const image = new Image();
         image.alt = "";

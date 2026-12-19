@@ -751,6 +751,8 @@
     object-fit: cover;
     object-position: center;
   }
+  #cases article[data-cover-ratio="16:9"] .showcase-play img { object-fit: contain; }
+  #cases article[data-cover-ratio="16:9"] .showcase-play::after { display: none; }
 
   .showcase-entry .showcase-use-reference:disabled {
     visibility: hidden;

@@ -1,10 +1,20 @@
 window.ShowcaseDisplayNames = {
-  "assets/cases/mv-92b309a15cfd8865c222.mp4": "MV所有的所有",
-  "assets/cases/memoir-ad0bdf29eba79b249eae.mp4": "我的这一生（参考）",
   "assets/cases/scene-afdce959412367ee6b0f.mp4": "样板间场景",
-  "assets/cases/case-5-075232cdd25ccb9a8278.mp4": "该怎么写我",
-  "assets/cases/case-6-4bfde1984f5fc204fabd.mp4": "生意越做越好",
   "assets/cases/tourism-ff411254e46e795094a1.mp4": "雄安的弧度",
-  "assets/cases/new-6e65211cb41282bb-84d687479966a1f95868.mp4": "逆行的一生",
-  "assets/cases/life-98f87fce19bcea695416.mp4": "从世界归来"
+  "assets/cases/life-98f87fce19bcea695416.mp4": "从世界归来",
+  "assets/cases/new-3f43ade937c762ad-39e8ffb96fae053f339b.mp4": "人生回忆录（参考）",
+  "assets/cases/memoir-ad0bdf29eba79b249eae.mp4": "我的这一生（参考）",
+  "assets/cases/new-6e65211cb41282bb-84d687479966a1f95868.mp4": "逆行的一生（参考）",
+  "assets/cases/new-940392ac7b53332b-e855b6d88ef88d602945.mp4": "我和我的爷爷（参考）",
+  "assets/cases/new-acc9a4a65dda7ab3-bc588cfc6f03309d78f1.mp4": "产品段子：打劫过去",
+  "assets/ad-showcase-offroad.mp4": "品牌段子：老炮时刻",
+  "assets/cases/new-3e9bf812391c77b7-e02fb7e5d43c9f59aaa5.mp4": "品牌段子：理解需求",
+  "assets/cases/new-68c629329608ab56-ea28aa9ffb5a37644130.mp4": "品牌段子：终极面试",
+  "assets/cases/new-b5191bde5825d975-91fcccd579c75c1dca7c.mp4": "品牌段子：尽职老板",
+  "assets/cases/new-1ba324cd7e1077a1-50bdab2a08ac586acc3e.mp4": "商业应用：数字人播客",
+  "assets/cases/case-6-4bfde1984f5fc204fabd.mp4": "商业应用：数字人口播",
+  "assets/cases/case-5-075232cdd25ccb9a8278.mp4": "商业应用：数字人翻唱",
+  "assets/cases/new-c6ee29f14e9d1e6d-567e8f5a20e1f0db6d93.mp4": "产品推广：变装出行",
+  "assets/cases/new-61d989eb6d025fec-92ee4c9b5d9bbebc8eb0.mp4": "产品推广：创意广告",
+  "assets/cases/mv-92b309a15cfd8865c222.mp4": "MV制作：所有的所有"
 };

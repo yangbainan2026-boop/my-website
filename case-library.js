@@ -104,5 +104,37 @@ window.ShowcasePublishedCases = {
     "poster": "assets/cases/new-c6ee29f14e9d1e6d-567e8f5a20e1f0db6d93-frame0.webp",
     "section": "cases",
     "ratio": "9:16"
+  },
+  "new-817e6d236f2f0dda": {
+    "src": "assets/cases/new-817e6d236f2f0dda-fed9ac2609090080af8d.mp4",
+    "title": "国内精品短剧",
+    "type": "video/mp4",
+    "poster": "assets/cases/new-817e6d236f2f0dda-fed9ac2609090080af8d-frame0.webp",
+    "section": "cases",
+    "ratio": "9:16"
+  },
+  "new-41b6535f98b682d2": {
+    "src": "assets/cases/new-41b6535f98b682d2-bf09c7a745af075feefb.mp4",
+    "title": "海外精品短剧",
+    "type": "video/mp4",
+    "poster": "assets/cases/new-41b6535f98b682d2-bf09c7a745af075feefb-frame0.webp",
+    "section": "cases",
+    "ratio": "9:16"
+  },
+  "new-3f43ade937c762ad": {
+    "src": "assets/cases/new-3f43ade937c762ad-39e8ffb96fae053f339b.mp4",
+    "title": "人生回忆录（参考）",
+    "type": "video/mp4",
+    "poster": "assets/cases/new-3f43ade937c762ad-39e8ffb96fae053f339b-frame0.webp",
+    "section": "features",
+    "ratio": "16:9"
+  },
+  "new-b1d7501c59b6f840": {
+    "src": "assets/cases/new-b1d7501c59b6f840-83d1778f179b443bd5e0.mp4",
+    "title": "品牌故事：牛马幻想",
+    "type": "video/mp4",
+    "poster": "assets/cases/new-b1d7501c59b6f840-83d1778f179b443bd5e0-frame0.webp",
+    "section": "cases",
+    "ratio": "9:16"
   }
 };

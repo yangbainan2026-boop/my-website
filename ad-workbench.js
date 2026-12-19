@@ -264,14 +264,57 @@
     platform.value = button.dataset.platform;
     applyPlatform();
   }));
-  document.addEventListener('click', event => {
-    const useCase = event.target.closest('[data-use-reference]');
-    if (!useCase || job) return;
-    reference.value = useCase.dataset.useReference;
-    if (!reference.value) return;
-    reference.focus({ preventScroll: true });
-    get('workspace').scrollIntoView();
-  });
+  // Build the selector from the same published works and names as the gallery.
+  const builtins = [
+    ['case-1', 'fan', '老板拼了'], ['case-2', 'bar', '小酒吧演唱'],
+    ['case-3', 'offroad', '越野老炮时刻'], ['case-4', 'brand', '让产品更出圈']
+  ].map(([id, file, title]) => [id, {src: `assets/ad-showcase-${file}.mp4`, title}]);
+  const keyOf = src => /^assets\/cases\/new-/.test(src) ? src :
+    src.match(/-([a-f0-9]{20})\.(?:mp4|mov|webm)$/i)?.[1] || src;
+  const requested = new URLSearchParams(location.search).get('reference');
+  function updateReferences(library, names, hidden, layout) {
+    const excluded = new Set(hidden.map(keyOf));
+    const titles = new Map(Object.entries(names).map(([src, title]) => [keyOf(src), title]));
+    const positions = new Map(Object.entries(layout).map(([src, pos]) => [keyOf(src), pos]));
+    const entries = [...builtins, ...Object.entries(library)]
+      .filter(([, entry]) => entry?.src && !excluded.has(keyOf(entry.src)))
+      .sort((a, b) => {
+        const order = ([, entry]) => {
+          const pos = positions.get(keyOf(entry.src));
+          return (pos?.section === 'features' ? 100000 : 0) + (pos?.order ?? 99999);
+        };
+        return order(a) - order(b);
+      });
+    const previous = reference.options.length > 1 ? reference.value : requested;
+    reference.replaceChildren(new Option('选择一条喜欢的案例', ''));
+    for (const [id, entry] of entries)
+      reference.add(new Option(titles.get(keyOf(entry.src)) || entry.title, id));
+    if (['case-5', 'case-6'].includes(requested)) {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('showcase-sample-reference:' + location.pathname));
+        const src = library[requested]?.src;
+        if (saved?.[0] === requested && typeof saved[1] === 'string' && !(src && excluded.has(keyOf(src)))) {
+          const option = Array.from(reference.options).find(row => row.value === requested);
+          if (option) option.textContent = saved[1]; else reference.add(new Option(saved[1], requested));
+        }
+      } catch { /* Browser storage is optional. */ }
+    }
+    reference.value = Array.from(reference.options).some(o => o.value === previous) ? previous : '';
+  }
+  updateReferences(window.ShowcasePublishedCases || {}, window.ShowcaseDisplayNames || {},
+    [...(window.ShowcaseHiddenSources || []), ...(window.ShowcaseDeletedSources || [])], window.ShowcaseLayout || {});
+  if (location.hostname === '127.0.0.1') {
+    async function refreshReferences() {
+      try {
+        const response = await fetch('/__case_admin/catalog', {cache: 'no-store', credentials: 'omit'});
+        if (!response.ok) return;
+        const c = await response.json();
+        if (c.ok) updateReferences(c.library, c.displayNames, [...c.hiddenSources, ...c.deletedSources], c.layout);
+      } catch { /* Continue with published choices offline. */ }
+    }
+    refreshReferences();
+    window.addEventListener('storage', e => { if (e.key === 'showcase-listing-updated') refreshReferences(); });
+  }
   controls.forEach(button => button.addEventListener('click', () => {
     ratio = button.dataset.ratio;
     if (platformRatios[platform.value] !== ratio) platform.value = 'custom';

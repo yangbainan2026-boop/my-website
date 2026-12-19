@@ -1,7 +1,19 @@
 (() => {
   "use strict";
   let cards = document.querySelectorAll("#cases article");
-  const reference = document.getElementById("referenceCase");
+  document.getElementById("cases").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-use-reference]");
+    if (!button || button.disabled || button.closest("article")?.hidden) return;
+    const url = new URL("service.html", document.baseURI);
+    url.searchParams.set("reference", button.dataset.useReference);
+    try {
+      const key = "showcase-sample-reference:" + url.pathname;
+      if (button.dataset.localSampleTitle) {
+        sessionStorage.setItem(key, JSON.stringify([button.dataset.useReference, button.dataset.localSampleTitle]));
+      } else sessionStorage.removeItem(key);
+    } catch { /* Published references also work without browser storage. */ }
+    location.assign(url.href);
+  });
   const dialog = document.getElementById("showcase-player");
   const modalPlayer = document.getElementById("showcase-video");
   const sourceKey = (path) => {
@@ -37,29 +49,17 @@
       const src = window.ShowcasePublishedCases?.[slot]?.src || defaults.get(card);
       const withdrawn = Boolean(isHidden(src) || card.dataset.layoutHidden === "true");
       const button = card.querySelector("[data-use-reference]");
-      const option = button && reference?.querySelector(`option[value="${button.dataset.useReference}"]`);
       if (!slot && src) {
         const title = displayName(src, defaultsBySource.get(src));
         card.querySelector("h3").textContent = title;
         card.querySelector(".showcase-play").setAttribute("aria-label", `播放《${title}》`);
         button?.setAttribute("aria-label", `将《${title}》作为对标`);
-        if (option) option.textContent = title;
       } else {
         card.dispatchEvent(new Event("showcase:titles"));
       }
       if (card.hidden === withdrawn) continue;
       card.hidden = withdrawn;
-      if (option) {
-        option.hidden = withdrawn;
-        if (withdrawn || !slot) {
-          button.disabled = withdrawn;
-          option.disabled = withdrawn;
-        }
-        if (withdrawn && reference.value === option.value) {
-          reference.value = "";
-          reference.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-      }
+      if (button && (withdrawn || !slot)) button.disabled = withdrawn;
       card.dispatchEvent(new Event("showcase:visibility"));
     }
     if (dialog?.open) {

@@ -1,7 +1,6 @@
 (() => {
   const gallery = document.querySelector(".showcase-grid");
   const features = document.querySelector(".showcase-feature-grid");
-  const reference = document.getElementById("referenceCase");
   if (!gallery || !features) return;
   const key = (src = "") => /^assets\/cases\/new-[a-f0-9]{16}-/.test(src)
     ? src : src.match(/-([a-f0-9]{20})\.(mp4|mov|webm)$/)?.[1] || src;
@@ -28,20 +27,16 @@
       play.setAttribute("aria-haspopup", "dialog");
       const title = entry.title || "新案例";
       card.querySelector("h3").textContent = title;
-      play.querySelector("video").src = entry.src;
-      play.addEventListener("click", () => {
-        const player = document.getElementById("showcase-video");
-        document.getElementById("showcase-player-title").textContent = card.querySelector("h3").textContent;
-        document.getElementById("showcase-media-error").hidden = true;
-        player.removeAttribute("poster");
-        player.src = entry.src;
-        document.getElementById("showcase-player").showModal();
-      });
+      const thumbnail = play.querySelector("video");
+      const cover = window.ShowcaseCaseCovers?.[entry.src];
+      if (cover) {
+        const image = new Image();
+        image.alt = "";
+        image.loading = "lazy";
+        image.src = cover;
+        thumbnail.replaceWith(image);
+      } else thumbnail.src = entry.src;
       card.querySelector("[class=showcase-use-reference]").dataset.useReference = slot;
-      const option = document.createElement("option");
-      option.value = slot;
-      option.textContent = title;
-      reference.append(option);
       originals.set(card, {section: entry.section || "cases", ratio: entry.ratio || "9:16", order: originals.size + 10});
       gallery.append(card);
     }
@@ -55,8 +50,13 @@
       card.dataset.layoutHidden = custom && seen.has(key(src)) ? "true" : "false";
       if (custom) seen.add(key(src));
       const frame = card.querySelector(".showcase-play, .showcase-feature-media");
-      const ratio = setting.ratio;
-      if (frame) frame.style.aspectRatio = ratio ? ratio.replace(":", " / ") : "";
+      const ratio = setting.ratio || (initial.section === "cases" ? "3:4" : "16:9");
+      const coverRatio = ratio === "9:16" ? "3:4" : ratio;
+      if (frame) frame.style.aspectRatio = coverRatio.replace(":", " / ");
+      if (card.dataset.coverRatio !== coverRatio) {
+        card.dataset.coverRatio = coverRatio;
+        card.dispatchEvent(new Event("showcase:cover-ratio"));
+      }
       sorted[setting.section === "features" ? "features" : "cases"].push({card, order: setting.order});
     }
     for (const [section, items] of Object.entries(sorted)) {

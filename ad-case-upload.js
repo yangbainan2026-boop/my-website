@@ -171,12 +171,10 @@
     const playButton = media.querySelector("[data-case-play]");
     const displayName = (src, name) => window.showcaseDisplayName?.(src, name) || name;
     const referenceButton = card.querySelector("[data-use-reference]");
-    const referenceSelect = document.getElementById("referenceCase");
-    const referenceOption = referenceButton && referenceSelect?.querySelector(`option[value="${slot}"]`);
-    const originalOptionText = referenceOption?.textContent;
     let localUrl = null;
     let hasStoredCopy = false;
     let localSample = null;
+    let updateMediaCover = null;
     let canSaveToProject = false;
     const save = document.createElement("button");
     save.type = "button";
@@ -197,6 +195,7 @@
     }
 
     function clearMedia() {
+      updateMediaCover = null;
       releasePlayer(media.querySelector("video"));
       media.replaceChildren();
       if (localUrl) URL.revokeObjectURL(localUrl);
@@ -210,13 +209,7 @@
       if (card.hidden) title = null;
       referenceButton.disabled = !title;
       referenceButton.setAttribute("aria-label", `将《${title || heading}》作为对标`);
-      if (!referenceOption) return;
-      if (!title && referenceSelect.value === slot) {
-        referenceSelect.value = "";
-        referenceSelect.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-      referenceOption.disabled = !title;
-      referenceOption.textContent = title || originalOptionText;
+      delete referenceButton.dataset.localSampleTitle;
     }
 
     function showVideo(src, name) {
@@ -232,7 +225,28 @@
         }
       });
       player.src = src;
-      media.append(player);
+      const play = document.createElement("button");
+      play.type = "button";
+      play.dataset.casePlay = "";
+      play.dataset.video = src;
+      play.setAttribute("aria-haspopup", "dialog");
+      play.setAttribute("aria-label", `播放《${name}》`);
+      play.innerHTML = '<span class="showcase-play-icon" aria-hidden="true"></span>';
+      media.append(player, play);
+      updateMediaCover = () => {
+        const portrait = card.dataset.coverRatio === "3:4";
+        play.hidden = !portrait;
+        player.controls = !portrait;
+        player.tabIndex = portrait ? -1 : 0;
+        if (portrait && window.ShowcaseCaseCovers?.[src]) {
+          player.poster = window.ShowcaseCaseCovers[src];
+          player.preload = "none";
+        } else {
+          player.removeAttribute("poster");
+          player.preload = "metadata";
+        }
+      };
+      updateMediaCover();
       caption.textContent = name;
       updateReference(name);
     }
@@ -264,24 +278,14 @@
       }
       const title = referenceButton ? sample.name.replace(/\.(mp4|webm|mov)$/i, "").trim() : sample.name;
       showVideo(url, title || sample.name);
+      if (referenceButton) referenceButton.dataset.localSampleTitle = title || sample.name;
       localUrl = url;
       localSample = sample;
       save.hidden = !canSaveToProject;
       reset.hidden = false;
     }
 
-    if (playButton) {
-      playButton.addEventListener("click", () => {
-        const dialog = document.getElementById("showcase-player");
-        const player = document.getElementById("showcase-video");
-        const cover = playButton.querySelector("img");
-        document.getElementById("showcase-player-title").textContent = caption.textContent || heading;
-        document.getElementById("showcase-media-error").hidden = true;
-        player.poster = cover.currentSrc || cover.src;
-        player.src = playButton.dataset.video;
-        dialog.showModal();
-      });
-    }
+    card.addEventListener("showcase:cover-ratio", () => updateMediaCover?.());
 
     input.addEventListener("change", async () => {
       const file = input.files[0];

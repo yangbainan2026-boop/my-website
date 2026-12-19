@@ -208,8 +208,7 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
   </style>
-  <link rel="stylesheet" href="ad-workbench.css">
-  <link rel="stylesheet" href="ad-showcase.css">
+  <link rel="stylesheet" href="ad-showcase.css?v=ff1d48ff1b">
 </head>
 <body id="top">
   <main>
@@ -221,7 +220,7 @@
           </a>
           <nav class="main-nav" aria-label="主导航">
             <a href="#cases">案例展示</a>
-            <a href="#workspace">服务预览</a>
+            <a href="service.html">服务预览</a>
             <a href="#contact">商务联系</a>
             <a class="nav-admin" href="http://127.0.0.1:8799/admin.html" data-case-admin-link title="在项目电脑上打开案例管理后台" referrerpolicy="no-referrer">管理员后台</a>
           </nav>
@@ -237,7 +236,7 @@
             <h2 class="hero-title"><span>给我你的故事，</span><span class="headline-accent">还你一生精彩！</span></h2>
             <p class="hero-description">你把你的故事讲给我听，我会让所有人都能记住你。</p>
           </div>
-          <a class="hero-cta" href="#workspace">开始预演 <span aria-hidden="true">↓</span></a>
+          <a class="hero-cta" href="service.html">开始预演 <span aria-hidden="true">↗</span></a>
         </div>
 
         <figure class="case-showcase" id="portfolio" aria-labelledby="caseCaption">
@@ -259,14 +258,7 @@
     <section id="cases" class="showcase-gallery" aria-labelledby="showcase-heading">
       <div class="showcase-shell">
         <p class="showcase-kicker">有你互动出品</p>
-        <div class="showcase-heading-row">
-          <h2 class="showcase-title" id="showcase-heading">AIGC案例</h2>
-          <div class="showcase-heading-actions">
-            <a class="showcase-admin-link" href="http://127.0.0.1:8799/admin.html" data-case-admin-link aria-describedby="admin-entry-note" referrerpolicy="no-referrer">管理员后台</a>
-            <a class="showcase-upload-link" href="#case-uploads">上传案例视频 <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
-        <p class="admin-entry-note" id="admin-entry-note">管理员请在存放项目的电脑上打开后台。手机和其他电脑可浏览已发布的案例。</p>
+        <h2 class="showcase-title" id="showcase-heading">AIGC案例</h2>
         <div class="showcase-grid">
           <article class="showcase-case">
             <button type="button" class="showcase-play" aria-label="播放《老板拼了》" aria-haspopup="dialog" data-video="assets/ad-showcase-fan.mp4">
@@ -377,7 +369,7 @@
                 <span class="showcase-feature-page" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="showcase-feature-pending">样片待更新</span>
               </span>
-              <a class="showcase-feature-link" href="#workspace">讲述我的故事 <span aria-hidden="true">↗</span></a>
+              <a class="showcase-feature-link" href="service.html">讲述我的故事 <span aria-hidden="true">↗</span></a>
             </div>
             <div class="showcase-feature-meta">
               <h3 class="showcase-feature-title" id="case-memoir-title">回忆录案例</h3>
@@ -449,6 +441,12 @@
           </article>
           <p class="showcase-upload-note"><span id="case-upload-scope">上传的样片保存在当前浏览器。支持 MP4、WebM 和 MOV。</span></p>
         </div>
+        <nav class="showcase-case-actions" aria-label="案例服务入口">
+          <a href="http://127.0.0.1:8799/admin.html" data-case-admin-link aria-describedby="admin-entry-note" referrerpolicy="no-referrer">管理员后台</a>
+          <a href="#case-uploads">上传案例视频</a>
+          <a href="service.html">服务预览</a>
+        </nav>
+        <p class="admin-entry-note" id="admin-entry-note">管理员请在存放项目的电脑上打开后台。手机和其他电脑可浏览已发布的案例。</p>
       </div>
 
       <dialog id="showcase-player" class="showcase-dialog" aria-labelledby="showcase-player-title">
@@ -461,205 +459,6 @@
         <video id="showcase-video" controls playsinline preload="none" aria-labelledby="showcase-player-title"></video>
         <p class="showcase-media-error" id="showcase-media-error" role="status" hidden>视频加载失败，请重新打开案例。</p>
       </dialog>
-    </section>
-    <section class="page studio" id="workspace" aria-labelledby="workspaceTitle">
-      <div class="studio-heading">
-        <h2 id="workspaceTitle">AIGC服务预览</h2>
-        <p>填写品牌与用途，预览镜头效果，带着简报联系制作。</p>
-      </div>
-      <div class="studio-layout">
-        <form class="studio-form" id="adForm" novalidate>
-          <h3>你的AIGC需求</h3>
-          <fieldset class="studio-fieldset" id="studioFields">
-            <div class="studio-row">
-              <div class="studio-field">
-                <label class="studio-label" for="brandName">品牌 / 产品名</label>
-                <input class="studio-select" id="brandName" type="text" maxlength="80" placeholder="填写品牌或产品名称">
-              </div>
-              <div class="studio-field">
-                <label class="studio-label" for="videoUse">视频用途</label>
-                <select class="studio-select" id="videoUse">
-                  <option value="">选择用途</option>
-                  <option value="商品推广">商品推广</option>
-                  <option value="品牌宣传">品牌宣传</option>
-                  <option value="新品发布">新品发布</option>
-                  <option value="社媒内容">社媒内容</option>
-                  <option value="MV创作">MV创作</option>
-                  <option value="个人回忆录">个人回忆录</option>
-                  <option value="场景还原制作">场景还原制作</option>
-                  <option value="生活情景演绎">生活情景演绎</option>
-                  <option value="文旅宣传片">文旅宣传片</option>
-                  <option value="其他">其他</option>
-                </select>
-              </div>
-            </div>
-            <div class="studio-field">
-              <label class="studio-label" for="brandIntro">品牌说明</label>
-              <textarea class="studio-prompt" id="brandIntro" maxlength="500" placeholder="介绍产品卖点、目标受众和AIGC需要传达的信息。"></textarea>
-            </div>
-            <div class="studio-field">
-              <label class="studio-label" for="replyContact">你的联系方式 <span class="studio-hint">选填</span></label>
-              <input class="studio-select" id="replyContact" type="text" maxlength="100" autocomplete="off" placeholder="手机、微信号或邮箱，用于商务回访">
-            </div>
-            <div class="studio-field">
-              <label class="studio-label" for="photoInput">产品图片</label>
-              <div class="studio-file-card" id="uploadZone">
-                <img id="thumbPhoto" src="assets/workbench-sample.webp" width="62" height="62" alt="">
-                <div>
-                  <strong class="studio-filename" id="fileName">示例素材 · 越野产品图</strong>
-                  <small class="studio-file-details" id="fileMeta">JPG、PNG 或 WebP · 20 MB 以内</small>
-                </div>
-                <span class="studio-file-action" aria-hidden="true">上传图片 ↗</span>
-                <input class="studio-file-input" id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="fileMeta">
-              </div>
-              <button class="studio-reset" id="resetPhoto" type="button" hidden>换回示例素材</button>
-            </div>
-            <details class="studio-extra studio-field" id="assetOptions">
-              <summary>添加品牌资产</summary>
-              <label class="studio-label" for="brandAssets">标识、补充图片或参考视频</label>
-              <input class="studio-select studio-asset-input" id="brandAssets" type="file" multiple accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime" aria-describedby="assetHint">
-              <small class="studio-hint" id="assetHint">最多 5 个文件，合计 50 MB。可与简报一起下载。</small>
-              <ul class="studio-assets" id="assetList" aria-label="已添加品牌资产"></ul>
-              <p class="studio-status" id="assetStatus" role="status" hidden></p>
-            </details>
-            <div class="studio-field">
-              <label class="studio-label" for="referenceCase">对标案例</label>
-              <select class="studio-select" id="referenceCase">
-                <option value="">选择一条喜欢的案例</option>
-                <option value="case-1">老板拼了</option>
-                <option value="case-2">小酒吧演唱</option>
-                <option value="case-3">越野老炮时刻</option>
-                <option value="case-4">让产品更出圈</option>
-                <option value="case-5" disabled>案例 05</option>
-                <option value="case-6" disabled>案例 06</option>
-              </select>
-              <label class="studio-label studio-reference-label" for="referenceUrl">外部参考链接 <span class="studio-hint">选填</span></label>
-              <input class="studio-select" id="referenceUrl" type="url" maxlength="400" placeholder="https://…">
-            </div>
-            <div class="studio-row">
-              <div class="studio-field">
-                <label class="studio-label" for="platform">投放平台</label>
-                <select class="studio-select" id="platform">
-                  <option value="custom">通用 / 自定画幅</option>
-                  <option value="douyin">抖音 · 竖屏</option>
-                  <option value="wechat">视频号 · 竖屏</option>
-                  <option value="kuaishou">快手 · 竖屏</option>
-                  <option value="red">小红书封面 · 竖版</option>
-                  <option value="bilibili">哔哩哔哩 · 横屏</option>
-                  <option value="youtube">YouTube · 横屏</option>
-                  <option value="social">社交动态 · 方形</option>
-                </select>
-              </div>
-              <div class="studio-field">
-                <label class="studio-label" for="resolution">分辨率 <span class="studio-hint">短边</span></label>
-                <select class="studio-select" id="resolution">
-                  <option value="720">720 px</option>
-                  <option value="1080" selected>1080 px</option>
-                  <option value="1440">1440 px</option>
-                </select>
-              </div>
-            </div>
-            <fieldset class="studio-fieldset studio-field">
-              <legend class="studio-label">输出画幅</legend>
-              <div class="studio-ratios">
-                <button type="button" data-ratio="9:16" aria-pressed="true" aria-label="9:16 竖屏">9:16</button>
-                <button type="button" data-ratio="16:9" aria-pressed="false" aria-label="16:9 横屏">16:9</button>
-                <button type="button" data-ratio="3:4" aria-pressed="false" aria-label="3:4 竖版">3:4</button>
-                <button type="button" data-ratio="1:1" aria-pressed="false" aria-label="1:1 方形">1:1</button>
-              </div>
-            </fieldset>
-            <div class="studio-row">
-              <div class="studio-field">
-                <label class="studio-label" for="model">生成模型</label>
-                <select class="studio-select" id="model" aria-describedby="modelNote">
-                  <option value="local">本地预演</option>
-                  <option value="seedance">Seedance · 待接入</option>
-                  <option value="kling">可灵 · 待接入</option>
-                  <option value="veo">Veo · 待接入</option>
-                </select>
-              </div>
-              <div class="studio-field">
-                <label class="studio-label" for="adStyle">画面风格</label>
-                <select class="studio-select" id="adStyle">
-                  <option value="studio">高级棚拍</option>
-                  <option value="lifestyle">生活方式</option>
-                  <option value="keynote">极简发布会</option>
-                </select>
-              </div>
-            </div>
-            <div class="studio-field">
-              <label class="studio-label" for="direction">AIGC提示词 <span class="studio-hint">选填</span></label>
-              <textarea class="studio-prompt" id="direction" maxlength="500" placeholder="例如：镜头缓慢推进，突出产品细节，暖色光线。"></textarea>
-            </div>
-          </fieldset>
-          <div class="studio-generate-row">
-            <button class="studio-button studio-button--primary" id="generateButton" type="submit">生成视频预演 <span aria-hidden="true">↗</span></button>
-            <button class="studio-button" id="cancelRender" type="button" hidden>取消</button>
-            <button class="studio-button" id="exportSettings" type="button">导出生成设置</button>
-          </div>
-          <p class="studio-status" id="modelNote">本地预演使用图片和运镜模板，可识别「推进」「拉远」「横移」等镜头词。</p>
-          <p class="studio-status" id="statusLine" role="status" aria-live="polite" hidden></p>
-          <a class="studio-reset" id="viewResult" href="#studioOutput" hidden>查看预演成果 ↓</a>
-          <progress class="studio-progress" id="progressBar" value="0" max="1" aria-label="预演进度" hidden></progress>
-          <div class="studio-brief">
-            <div>
-              <strong>商务合作简报</strong>
-              <p class="studio-hint">将品牌、用途、参考素材和投放规格整理给制作团队。</p>
-            </div>
-            <div class="studio-brief-actions">
-              <button class="studio-button" id="downloadBrief" type="button">下载合作简报</button>
-              <a class="studio-button" href="#contact">联系制作 ↗</a>
-            </div>
-            <p class="studio-status" id="briefStatus" role="status" hidden></p>
-          </div>
-        </form>
-
-        <div class="studio-output" id="studioOutput" aria-labelledby="studioOutputTitle">
-          <div class="studio-output-head">
-            <h3 id="studioOutputTitle">成果预览</h3>
-            <span class="studio-preview-meta" id="outputPixels" aria-live="polite">9:16 · 1080 × 1920 px</span>
-          </div>
-          <div class="studio-screen">
-            <div class="studio-frame" id="previewStage" data-ratio="9:16">
-              <img class="studio-image-backdrop" id="sourceBackdrop" src="assets/workbench-sample.webp" width="323" height="400" alt="">
-              <img id="userPhoto" src="assets/workbench-sample.webp" width="323" height="400" alt="越野车产品示例">
-              <video id="previewVideo" playsinline controls preload="metadata" aria-label="生成的视频预演" hidden></video>
-              <span class="studio-state-label" id="previewState">示例产品图</span>
-            </div>
-          </div>
-          <div class="studio-result">
-            <p class="studio-result-note studio-hint" id="resultNote">生成后可在这里播放样片，也可以单独下载封面。</p>
-            <div class="studio-downloads" id="resultActions" hidden>
-              <a class="studio-button studio-button--primary" id="downloadVideo" download hidden>下载样片</a>
-              <a class="studio-button" id="downloadCover" download>下载封面 PNG</a>
-            </div>
-          </div>
-          <div class="studio-platforms">
-            <div class="studio-platform-head">
-              <h3>多平台展示</h3>
-              <p class="studio-hint">查看同一画面在各平台建议画幅里的构图。</p>
-            </div>
-            <div class="studio-platform-grid" role="group" aria-label="切换平台显示">
-              <button type="button" class="studio-platform" data-platform="douyin" aria-pressed="false">
-                <span class="studio-platform-art"><span class="studio-platform-media"><img alt="" data-platform-photo></span><i aria-hidden="true">9:16</i></span>
-                <strong>抖音 / 视频号 / 快手</strong>
-              </button>
-              <button type="button" class="studio-platform" data-platform="bilibili" aria-pressed="false">
-                <span class="studio-platform-art"><span class="studio-platform-media"><img alt="" data-platform-photo></span><i aria-hidden="true">16:9</i></span>
-                <strong>哔哩哔哩 / YouTube</strong>
-              </button>
-              <button type="button" class="studio-platform" data-platform="red" aria-pressed="false">
-                <span class="studio-platform-art"><span class="studio-platform-media"><img alt="" data-platform-photo></span><i aria-hidden="true">3:4</i></span>
-                <strong>小红书封面</strong>
-              </button>
-              <button type="button" class="studio-platform" data-platform="social" aria-pressed="false">
-                <span class="studio-platform-art"><span class="studio-platform-media"><img alt="" data-platform-photo></span><i aria-hidden="true">1:1</i></span>
-                <strong>社交动态</strong>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
     <section id="contact" class="showcase-contact" aria-labelledby="showcase-contact-heading">
       <div class="showcase-shell">
@@ -693,15 +492,16 @@
         const title = document.getElementById("showcase-player-title");
         const mediaError = document.getElementById("showcase-media-error");
 
-        gallery.querySelectorAll(".showcase-play").forEach((button) => {
-          button.addEventListener("click", () => {
-            const cover = button.querySelector("img");
-            title.textContent = button.closest("article").querySelector("h3").textContent;
-            mediaError.hidden = true;
-            video.poster = cover.currentSrc || cover.src;
-            video.src = button.dataset.video;
-            dialog.showModal();
-          });
+        gallery.addEventListener("click", (event) => {
+          const button = event.target.closest("button[data-video]");
+          const card = button?.closest("article");
+          if (!card || card.hidden) return;
+          title.textContent = card.querySelector("[data-case-caption]")?.textContent || card.querySelector("h3").textContent;
+          mediaError.hidden = true;
+          video.removeAttribute("poster");
+          video.src = button.dataset.video;
+          dialog.showModal();
+          video.play().catch(() => { /* Native controls remain available. */ });
         });
 
         video.addEventListener("error", () => {
@@ -751,16 +551,14 @@
   <footer class="showcase-footer" aria-label="有你互动服务项目">
     <img src="assets/ad-showcase-footer.webp" width="1776" height="454" loading="lazy" alt="新媒体营销全链路服务商。信任经济 × 产品主义 × 服务至上。全案代理、营销顾问、视频营销、直播卖房、IP 运营、培训陪跑。">
   </footer>
-  <script src="ad-brief-zip.js" defer></script>
-  <script src="ad-renderer.js" defer></script>
-  <script src="ad-workbench.js" defer></script>
   <script src="case-library.js" defer></script>
+  <script src="case-covers.js?v=28c688d11b" defer></script>
   <script src="case-deleted.js" defer></script>
   <script src="case-visibility.js" defer></script>
   <script src="case-titles.js" defer></script>
   <script src="case-layout.js" defer></script>
-  <script src="case-layout-view.js" defer></script>
-  <script src="case-listing.js" defer></script>
-  <script src="ad-case-upload.js" defer></script>
+  <script src="case-layout-view.js?v=14b3083cb3" defer></script>
+  <script src="case-listing.js?v=e2bcfe5ffc" defer></script>
+  <script src="ad-case-upload.js?v=0d5b0eda41" defer></script>
 </body>
 </html>

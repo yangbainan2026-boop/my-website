@@ -96,5 +96,13 @@ window.ShowcasePublishedCases = {
     "type": "video/mp4",
     "section": "features",
     "ratio": "16:9"
+  },
+  "new-c6ee29f14e9d1e6d": {
+    "src": "assets/cases/new-c6ee29f14e9d1e6d-567e8f5a20e1f0db6d93.mp4",
+    "title": "变装出行",
+    "type": "video/mp4",
+    "poster": "assets/cases/new-c6ee29f14e9d1e6d-567e8f5a20e1f0db6d93-frame0.webp",
+    "section": "cases",
+    "ratio": "9:16"
   }
 };

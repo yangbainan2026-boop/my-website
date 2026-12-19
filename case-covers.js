@@ -17,5 +17,6 @@ window.ShowcaseCaseCovers = {
   "assets/cases/scene-afdce959412367ee6b0f.mp4": "assets/cases/scene-afdce959412367ee6b0f-frame0.webp",
   "assets/cases/tourism-ff411254e46e795094a1.mp4": "assets/cases/tourism-ff411254e46e795094a1-frame0.webp",
   "assets/cases/life-98f87fce19bcea695416.mp4": "assets/cases/life-98f87fce19bcea695416-frame0.webp",
-  "assets/cases/new-d05e1121953cfb11-74a732ad2c325c5bd93c.mp4": "assets/cases/new-d05e1121953cfb11-74a732ad2c325c5bd93c-frame0.webp"
+  "assets/cases/new-d05e1121953cfb11-74a732ad2c325c5bd93c.mp4": "assets/cases/new-d05e1121953cfb11-74a732ad2c325c5bd93c-frame0.webp",
+  "assets/cases/new-c6ee29f14e9d1e6d-567e8f5a20e1f0db6d93.mp4": "assets/cases/new-c6ee29f14e9d1e6d-567e8f5a20e1f0db6d93-frame0.webp"
 };

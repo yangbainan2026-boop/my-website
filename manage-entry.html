@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#19222d">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>管理员入口｜有你互动 · 光阴的故事</title>
+  <style>
+    :root { color-scheme:light; color:#202c36; background:#f5f4f1; font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif; line-height:1.65; }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    a { color:inherit; }
+    a:focus-visible, summary:focus-visible { outline:3px solid #b45b24; outline-offset:4px; }
+    .wrap { width:min(820px,calc(100% - 40px)); margin-inline:auto; }
+    header { color:#fff; background:#19222d; }
+    header .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:70px; }
+    .brand { display:inline-flex; gap:12px; align-items:center; text-decoration:none; font-weight:650; white-space:nowrap; }
+    .brand img { display:block; width:auto; height:25px; border-left:1px solid #69737b; padding-left:12px; }
+    .back { flex:none; display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font-size:14px; }
+    main { padding:clamp(30px,6vw,64px) 0 48px; }
+    .eyebrow { display:block; color:#85502d; font-weight:650; font-size:13px; letter-spacing:.12em; }
+    h1 { font-size:clamp(36px,6vw,58px); letter-spacing:-.045em; line-height:1.15; margin:9px 0 12px; }
+    .lead { margin:0 0 28px; color:#52606c; }
+    .choices { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .choice { min-width:0; padding:22px; display:flex; flex-direction:column; align-items:flex-start; background:white; border:1px solid #d5dadb; border-radius:14px; }
+    .choice:first-child { border-top:3px solid #b16a3f; padding-top:20px; }
+    h2 { font-size:clamp(19px,3vw,25px); line-height:1.35; margin:0; }
+    .choice p { flex:1; color:#53606b; margin:10px 0 20px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:650; }
+    .button.primary { background:#233240; color:#fff; }
+    .button.secondary { background:#edf0ef; color:#263542; }
+    details { margin:18px 0 10px; padding:10px 16px; border:1px solid #d5dadb; border-radius:10px; }
+    summary { cursor:pointer; font-weight:600; padding:7px 0; }
+    details p { margin:8px 0 12px; color:#43505b; }
+    code { overflow-wrap:anywhere; }
+    .note { color:#53606b; font-size:14px; }
+    @media(max-width:620px) { .choices { grid-template-columns:1fr; } .wrap { width:min(100% - 32px,820px); } .button { width:100%; } }
+    @media(max-width:370px) { .brand { gap:8px; } .brand img { height:19px; padding-left:8px; } .back { font-size:12px; } }
+  </style>
+  <script defer src="manage-entry.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./index.html" aria-label="有你互动 · 光阴的故事 首页">有你互动<img src="assets/story-type-08.png" alt="光阴的故事"></a>
+      <a class="back" href="./index.html#cases">← 返回案例展示</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <span class="eyebrow">有你互动 · 创作管理</span>
+    <h1>管理员入口</h1>
+    <p class="lead">登录后可以上传样片、修改案例名称、调整展示顺序和上下架。</p>
+    <div class="choices">
+      <section class="choice" aria-labelledby="wifi-title">
+        <h2 id="wifi-title">同一 Wi-Fi 登录</h2>
+        <p>手机、平板或其他电脑请连接项目电脑所在的 Wi-Fi。首次使用前，请向管理员领取并信任项目证书。</p>
+        <a class="button primary" href="https://youni-admin.local:8800/admin.html" referrerpolicy="no-referrer">进入同一 Wi-Fi 后台</a>
+      </section>
+      <section class="choice" aria-labelledby="local-title">
+        <h2 id="local-title">在项目电脑上登录</h2>
+        <p>如果你正在操作存放网站项目的电脑，请先启动管理服务，再打开本机后台。</p>
+        <a class="button secondary" href="http://127.0.0.1:8799/admin.html" referrerpolicy="no-referrer">进入本机后台</a>
+      </section>
+    </div>
+    <details>
+      <summary>首次连接或找不到后台？</summary>
+      <p><strong>首次使用：</strong>由管理员从项目电脑分发项目证书。在访问设备上安装并设为受信任后，再打开同一 Wi-Fi 后台。如果浏览器仍提示证书不受信任，请先停止登录，让管理员核对证书。</p>
+      <p><strong>找不到机器名：</strong>请管理员在项目电脑上核对当前 Wi-Fi 的内网 IP，确认该 IP 已包含在证书中，再使用 <code>https://内网IP:8800/admin.html</code>。</p>
+    </details>
+    <p class="note">外网管理暂未开通；不在项目电脑所在 Wi-Fi 时，仍可返回官网浏览案例。</p>
+  </main>
+</body>
+</html>

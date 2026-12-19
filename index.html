@@ -259,7 +259,7 @@
             <a href="#cases">案例展示</a>
             <a href="service.html">服务预览</a>
             <a href="#contact">商务联系</a>
-            <a class="nav-admin" href="http://127.0.0.1:8799/admin.html" data-case-admin-link title="在项目电脑上打开案例管理后台" referrerpolicy="no-referrer">管理员后台</a>
+            <a class="nav-admin" href="manage-entry.html" data-case-admin-link referrerpolicy="no-referrer">管理员后台</a>
           </nav>
         </div>
       </header>
@@ -339,63 +339,36 @@
             </div>
           </article>
           <article class="showcase-case showcase-entry" data-showcase-slot="case-5" aria-labelledby="gallery-five-title">
-            <input class="showcase-entry-input" id="gallery-five-upload" type="file" data-case-upload aria-label="上传第 5 个案例视频" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
             <div class="showcase-feature-media showcase-entry-media">
-              <label for="gallery-five-upload" class="showcase-entry-cover">
-                <span class="showcase-entry-number" aria-hidden="true">05</span>
-                <span class="showcase-entry-plus" aria-hidden="true">+</span>
-                <span>上传案例视频</span>
-              </label>
+              <span class="showcase-feature-placeholder"><span class="showcase-feature-pending">案例待更新</span></span>
             </div>
             <div class="showcase-case-meta">
               <h3 class="showcase-case-name" id="gallery-five-title" data-case-caption>案例 05</h3>
               <button type="button" class="showcase-use-reference" data-use-reference="case-5" disabled>作为对标</button>
             </div>
-            <div class="showcase-upload-row showcase-entry-actions">
-              <label for="gallery-five-upload">更换样片</label>
-              <button type="button" data-case-reset hidden>移除上传样片</button>
-            </div>
-            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+            <p data-case-playback-status role="status" hidden></p>
           </article>
           <article class="showcase-case showcase-entry" data-showcase-slot="case-6" aria-labelledby="gallery-six-title">
-            <input class="showcase-entry-input" id="gallery-six-upload" type="file" data-case-upload aria-label="上传第 6 个案例视频" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
             <div class="showcase-feature-media showcase-entry-media">
-              <label for="gallery-six-upload" class="showcase-entry-cover">
-                <span class="showcase-entry-number" aria-hidden="true">06</span>
-                <span class="showcase-entry-plus" aria-hidden="true">+</span>
-                <span>上传案例视频</span>
-              </label>
+              <span class="showcase-feature-placeholder"><span class="showcase-feature-pending">案例待更新</span></span>
             </div>
             <div class="showcase-case-meta">
               <h3 class="showcase-case-name" id="gallery-six-title" data-case-caption>案例 06</h3>
               <button type="button" class="showcase-use-reference" data-use-reference="case-6" disabled>作为对标</button>
             </div>
-            <div class="showcase-upload-row showcase-entry-actions">
-              <label for="gallery-six-upload">更换样片</label>
-              <button type="button" data-case-reset hidden>移除上传样片</button>
-            </div>
-            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+            <p data-case-playback-status role="status" hidden></p>
           </article>
         </div>
-        <div class="showcase-feature-grid" id="case-uploads" role="group" aria-label="按分类上传案例视频">
+        <div class="showcase-feature-grid" id="case-uploads" role="group" aria-label="分类视频案例">
           <article class="showcase-feature-card" data-showcase-slot="mv" aria-labelledby="case-mv-title">
             <div class="showcase-feature-media showcase-feature-mv">
-              <button type="button" data-case-play aria-label="播放 MV 案例《小酒吧演唱》" aria-haspopup="dialog" data-video="assets/ad-showcase-bar.mp4">
-                <img class="showcase-feature-poster" src="assets/ad-showcase-bar.webp" width="640" height="853" loading="lazy" alt="小酒吧演唱，歌手手持麦克风">
-                <span class="showcase-play-icon" aria-hidden="true"></span>
-                <span class="showcase-duration">0:35</span>
-              </button>
+              <span class="showcase-feature-placeholder"><span class="showcase-feature-pending">案例待更新</span></span>
             </div>
             <div class="showcase-feature-meta">
               <h3 class="showcase-feature-title" id="case-mv-title">MV案例</h3>
-              <p class="showcase-feature-caption" data-case-caption>小酒吧演唱</p>
+              <p class="showcase-feature-caption" data-case-caption></p>
             </div>
-            <div class="showcase-upload-row">
-              <label for="case-mv-upload">上传样片</label>
-              <input id="case-mv-upload" type="file" data-case-upload aria-label="上传 MV 案例样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
-              <button type="button" data-case-reset hidden>移除上传样片</button>
-            </div>
-            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+            <p data-case-playback-status role="status" hidden></p>
           </article>
           <article class="showcase-feature-card" data-showcase-slot="memoir" aria-labelledby="case-memoir-title">
             <div class="showcase-feature-media showcase-feature-memoir">
@@ -409,12 +382,7 @@
               <h3 class="showcase-feature-title" id="case-memoir-title">回忆录案例</h3>
               <p class="showcase-feature-caption" data-case-caption></p>
             </div>
-            <div class="showcase-upload-row">
-              <label for="case-memoir-upload">上传样片</label>
-              <input id="case-memoir-upload" type="file" data-case-upload aria-label="上传回忆录案例样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
-              <button type="button" data-case-reset hidden>移除上传样片</button>
-            </div>
-            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+            <p data-case-playback-status role="status" hidden></p>
           </article>
           <article class="showcase-feature-card" data-showcase-slot="scene" aria-labelledby="case-scene-title">
             <div class="showcase-feature-media showcase-feature-scene">
@@ -427,12 +395,7 @@
               <h3 class="showcase-feature-title" id="case-scene-title">场景还原制作</h3>
               <p class="showcase-feature-caption" data-case-caption></p>
             </div>
-            <div class="showcase-upload-row">
-              <label for="case-scene-upload">上传样片</label>
-              <input id="case-scene-upload" type="file" data-case-upload aria-label="上传场景还原制作样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
-              <button type="button" data-case-reset hidden>移除上传样片</button>
-            </div>
-            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+            <p data-case-playback-status role="status" hidden></p>
           </article>
           <article class="showcase-feature-card" data-showcase-slot="life" aria-labelledby="case-life-title">
             <div class="showcase-feature-media showcase-feature-life">
@@ -445,12 +408,7 @@
               <h3 class="showcase-feature-title" id="case-life-title">生活情景演绎</h3>
               <p class="showcase-feature-caption" data-case-caption></p>
             </div>
-            <div class="showcase-upload-row">
-              <label for="case-life-upload">上传样片</label>
-              <input id="case-life-upload" type="file" data-case-upload aria-label="上传生活情景演绎样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
-              <button type="button" data-case-reset hidden>移除上传样片</button>
-            </div>
-            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+            <p data-case-playback-status role="status" hidden></p>
           </article>
           <article class="showcase-feature-card" id="case-tourism" data-showcase-slot="tourism" aria-labelledby="case-tourism-title">
             <div class="showcase-feature-media showcase-feature-tourism">
@@ -466,21 +424,14 @@
               <h3 class="showcase-feature-title" id="case-tourism-title">文旅宣传片</h3>
               <p class="showcase-feature-caption" data-case-caption></p>
             </div>
-            <div class="showcase-upload-row">
-              <label for="case-tourism-upload">上传样片</label>
-              <input id="case-tourism-upload" type="file" data-case-upload aria-label="上传文旅宣传片样片" aria-describedby="case-upload-scope" accept=".mp4,.webm,.mov,video/mp4,video/webm,video/quicktime">
-              <button type="button" data-case-reset hidden>移除上传样片</button>
-            </div>
-            <p class="showcase-upload-status" data-case-status role="status" aria-live="polite"></p>
+            <p data-case-playback-status role="status" hidden></p>
           </article>
-          <p class="showcase-upload-note"><span id="case-upload-scope">上传的样片保存在当前浏览器。支持 MP4、WebM 和 MOV。</span></p>
         </div>
         <nav class="showcase-case-actions" aria-label="案例服务入口">
-          <a href="http://127.0.0.1:8799/admin.html" data-case-admin-link aria-describedby="admin-entry-note" referrerpolicy="no-referrer">管理员后台</a>
-          <a href="#case-uploads">上传案例视频</a>
+          <a href="manage-entry.html" data-case-admin-link aria-describedby="admin-entry-note" referrerpolicy="no-referrer">管理员后台</a>
           <a href="service.html">服务预览</a>
         </nav>
-        <p class="admin-entry-note" id="admin-entry-note">管理员请在存放项目的电脑上打开后台。手机和其他电脑可浏览已发布的案例。</p>
+        <p class="admin-entry-note" id="admin-entry-note">上传样片、修改名称和调整上架顺序，请登录管理员后台。</p>
       </div>
 
       <dialog id="showcase-player" class="showcase-dialog" aria-labelledby="showcase-player-title">
@@ -590,7 +541,6 @@
     </picture>
   </footer>
   <script src="case-library.js?v=8133b1b6ab14" defer></script>
-  <script src="first-frame.js?v=12df63c353b9" defer></script>
   <script src="case-covers.js?v=99358f5d8648" defer></script>
   <script src="case-deleted.js" defer></script>
   <script src="case-visibility.js" defer></script>
@@ -598,6 +548,6 @@
   <script src="case-layout.js?v=962d46e2e4c7" defer></script>
   <script src="case-layout-view.js?v=94ee3299f987" defer></script>
   <script src="case-listing.js?v=f6f7d152c274" defer></script>
-  <script src="ad-case-upload.js?v=900450f1ed84" defer></script>
+  <script src="public-case-view.js?v=6d2a19667c24" defer></script>
 </body>
 </html>

@@ -80,7 +80,7 @@
     const request = ++sequence;
     try {
       const response = await fetch("/__case_admin/catalog", {
-        mode: "same-origin", credentials: "omit", redirect: "error", cache: "no-store",
+        mode: "same-origin", credentials: "same-origin", redirect: "error", cache: "no-store",
       });
       if (!response.ok) return;
       const catalog = await response.json();

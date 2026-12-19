@@ -306,7 +306,7 @@
   if (location.hostname === '127.0.0.1') {
     async function refreshReferences() {
       try {
-        const response = await fetch('/__case_admin/catalog', {cache: 'no-store', credentials: 'omit'});
+        const response = await fetch('/__case_admin/catalog', {cache: 'no-store', credentials: 'same-origin'});
         if (!response.ok) return;
         const c = await response.json();
         if (c.ok) updateReferences(c.library, c.displayNames, [...c.hiddenSources, ...c.deletedSources], c.layout);

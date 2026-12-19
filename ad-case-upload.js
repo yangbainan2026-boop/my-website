@@ -15,7 +15,7 @@
   async function getImportService() {
     const notice = "未连接本机案例管理服务，请重新打开管理页面后再保存。";
     const response = await fetch("/__case_import/status", {
-      credentials: "omit", mode: "same-origin", redirect: "error", cache: "no-store",
+      credentials: "same-origin", mode: "same-origin", redirect: "error", cache: "no-store",
       signal: AbortSignal.timeout(5000),
     });
     if (!response.ok || !response.headers.get("Content-Type")?.includes("application/json")) {
@@ -48,7 +48,7 @@
     const filename = sample.name.includes(".") ? sample.name : `${sample.name}.${format.extension}`;
     const response = await fetch(`/__case_import/${slot}`, {
       method: "POST",
-      credentials: "omit", mode: "same-origin", redirect: "error",
+      credentials: "same-origin", mode: "same-origin", redirect: "error",
       headers: {
         "Content-Type": format.type,
         "X-Case-Token": service.token,

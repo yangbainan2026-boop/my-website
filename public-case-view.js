@@ -5,9 +5,9 @@
   for (const card of document.querySelectorAll("#cases article[data-showcase-slot]")) {
     const media = card.querySelector(".showcase-feature-media");
     const caption = card.querySelector("[data-case-caption]");
-    const reference = card.querySelector("[data-use-reference]");
     const status = card.querySelector("[data-case-playback-status]");
-    const heading = card.querySelector("h3").textContent;
+    const headingNode = card.querySelector("h3");
+    const category = headingNode.textContent;
     const originalCaption = caption.textContent;
     const placeholder = Array.from(media.childNodes);
     let player, play, source, cover, playingInline = false;
@@ -80,6 +80,7 @@
     }
 
     function render() {
+      const reference = card.querySelector("[data-use-reference]");
       const entry = window.ShowcasePublishedCases?.[card.dataset.showcaseSlot];
       const src = entry?.src;
       const available = !card.hidden && /^assets\/cases\/[\w-]+\.(mp4|webm|mov)$/i.test(src || "");
@@ -87,16 +88,18 @@
       if (!available) {
         release();
         media.replaceChildren(...(card.hidden ? [] : placeholder));
+        headingNode.textContent = category;
         caption.textContent = originalCaption;
         return;
       }
       const poster = entry.poster || window.ShowcaseCaseCovers?.[src] || "";
       if (source !== src || cover !== poster) createPlayer(src, poster);
-      const title = window.showcaseDisplayName?.(src, entry.title || heading) || entry.title || heading;
-      caption.textContent = title;
-      player.setAttribute("aria-label", `${heading} · ${title}`);
+      const title = window.showcaseDisplayName?.(src, entry.title || category) || entry.title || category;
+      headingNode.textContent = title;
+      if (caption !== headingNode) caption.textContent = category === title ? "" : category;
+      player.setAttribute("aria-label", title);
       play.setAttribute("aria-label", `播放《${title}》`);
-      reference?.setAttribute("aria-label", `将《${title}》作为对标`);
+      reference?.setAttribute("aria-label", card.dataset.coverRatio === "16:9" ? "写入我的故事" : `将《${title}》作为对标`);
     }
 
     card.addEventListener("showcase:cover-ratio", updateControls);

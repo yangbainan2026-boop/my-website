@@ -76,6 +76,22 @@
     .main-nav a:hover { color: #ffad78; }
     .main-nav .nav-admin { color: #ffc29a; }
     .admin-entry-note { margin: 0; color: #536575; font-size: 13px; }
+    #cases article[data-cover-ratio="16:9"] .showcase-feature-meta:has([data-use-reference]) {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) auto;
+      align-items: baseline;
+      gap: 2px 12px;
+    }
+    #cases article[data-cover-ratio="16:9"] .showcase-feature-meta h3,
+    #cases article[data-cover-ratio="16:9"] .showcase-feature-meta [data-case-caption] {
+      grid-column: 1;
+      overflow-wrap: anywhere;
+    }
+    #cases article[data-cover-ratio="16:9"] .showcase-feature-meta [data-use-reference] {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      justify-self: end;
+    }
 
     .hero {
       --hero-accent: #ffad78;
@@ -481,7 +497,7 @@
           const button = event.target.closest("button[data-video]");
           const card = button?.closest("article");
           if (!card || card.hidden) return;
-          title.textContent = card.querySelector("[data-case-caption]")?.textContent || card.querySelector("h3").textContent;
+          title.textContent = card.querySelector("h3").textContent;
           mediaError.hidden = true;
           const poster = card.querySelector("video[poster]")?.poster || card.querySelector("img")?.src;
           if (poster) video.poster = poster; else video.removeAttribute("poster");
@@ -544,10 +560,10 @@
   <script src="case-covers.js?v=99358f5d8648" defer></script>
   <script src="case-deleted.js" defer></script>
   <script src="case-visibility.js" defer></script>
-  <script src="case-titles.js?v=4f8cd5e5dbd1" defer></script>
+  <script src="case-titles.js?v=986cf6a92c4c" defer></script>
   <script src="case-layout.js?v=962d46e2e4c7" defer></script>
   <script src="case-layout-view.js?v=94ee3299f987" defer></script>
-  <script src="case-listing.js?v=f6f7d152c274" defer></script>
-  <script src="public-case-view.js?v=6d2a19667c24" defer></script>
+  <script src="case-listing.js?v=ac63acb705b1" defer></script>
+  <script src="public-case-view.js?v=4020509ea739" defer></script>
 </body>
 </html>

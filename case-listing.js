@@ -47,7 +47,7 @@
     const src = slot ? entry?.src : defaults.get(card) || card.dataset.source;
     const wide = card.dataset.coverRatio === "16:9" && Boolean(src);
     let button = card.querySelector("[data-use-reference]");
-    if (wide && !button) {
+    if (src && !card.hidden && !button) {
       const id = slot || card.id;
       const meta = card.querySelector(".showcase-feature-meta, .showcase-case-meta");
       if (!id || !meta) return;
@@ -55,11 +55,11 @@
       button.type = "button";
       button.className = "showcase-use-reference";
       button.dataset.useReference = id;
-      button.dataset.wideOnly = "";
+      button.dataset.galleryAction = "";
       meta.append(button);
     }
     if (!button) return;
-    if (!wide && button.hasAttribute("data-wide-only")) {
+    if ((!src || card.hidden) && button.hasAttribute("data-gallery-action")) {
       button.remove();
       return;
     }
